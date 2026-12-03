@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloque 3 · Medir, prevenir y cuidar · Prueba evaluable</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--c:#7c5cff;--c-soft:#f1edff;--rainbow:linear-gradient(90deg,#14b8a6,#3b82f6,#8b5cf6,#ec4899,#f97316);--paper:#fff;--ink:#23201c;--muted:#6b645a;--line:#ebe8f0;--accent:#b8860b;--plus:#c8323c;--minus:#2b3a67;--ok:#2e7d4f;--ok-soft:#e3f3e9;--ko:#b3261e;--ko-soft:#fbe4e2;--sel:#fff3cf}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2;margin:0 0 .4em}
+h1{font-size:clamp(1.8rem,4.5vw,2.8rem)}h2{font-size:clamp(1.4rem,3vw,1.9rem)}h3{font-size:1.15rem}
+p{margin:.3em 0 .8em}
+.wrap{max-width:960px;margin:0 auto;padding:22px 20px 60px}
+header.top{background:#fff;border-bottom:1px solid var(--line);position:relative}
+header.top::before{content:'';display:block;height:6px;background:var(--rainbow)}
+header.top .dots{position:absolute;right:24px;top:30px;display:flex;gap:8px}header.top .dots i{width:14px;height:14px;border-radius:50%;display:block}
+@media(max-width:720px){header.top .dots{display:none}}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--c);font-weight:700}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 18px rgba(80,60,140,.06)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+#f-ini::placeholder{text-transform:none}
+@media(max-width:720px){.g2,.g3{grid-template-columns:1fr}}
+label{font-weight:700;font-size:.92rem;display:block;margin-bottom:4px}
+input[type=text]{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+input[type=text]:focus{outline:3px solid #d9cfff;border-color:var(--ink)}
+button{font:inherit;cursor:pointer}
+.btn{border:2px solid var(--c);background:var(--c);color:#fff;border-radius:999px;padding:10px 22px;font-weight:700}
+.btn.ghost{background:#fff;color:var(--c)}
+.btn:hover:not(:disabled){filter:brightness(1.08)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,.opt:focus-visible,.act:focus-visible,.step:focus-visible{outline:3px solid #d9cfff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.between{justify-content:space-between}
+.muted{color:var(--muted)}
+.key{background:var(--c-soft);border-left:5px solid var(--c);border-radius:12px;padding:12px 16px;margin:14px 0}
+.err{color:var(--ko);font-weight:700;min-height:1.4em}
+/* menú de retos */
+.act{display:flex;flex-direction:column;gap:6px;text-align:left;background:#fff;border:1.5px solid var(--line);border-top:6px solid var(--c);border-radius:16px;padding:16px;color:var(--ink);position:relative;box-shadow:0 4px 14px rgba(80,60,140,.06);transition:.15s}
+.act:hover:not(:disabled){border-color:var(--c);transform:translateY(-2px);box-shadow:0 8px 20px rgba(80,60,140,.12)}
+.act .ic{font-size:1.5rem;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--c-soft)}
+.act .st{font-size:.85rem;font-weight:700;color:var(--muted)}
+.act.done{background:#fafafa;opacity:.75}
+.act.done .st{color:var(--ok)}
+.bar{height:10px;background:#f1eff5;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--rainbow);transition:.4s}
+/* preguntas */
+.item{background:#fff;border:1.5px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.item span.q{flex:1;min-width:240px}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-weight:700;color:var(--ink)}
+.opt.on{background:var(--c);color:#fff;border-color:var(--c)}
+.opt:hover:not(.on){border-color:var(--c);background:var(--c-soft)}
+.step{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;margin:6px 0;color:var(--ink)}
+.step:hover{border-color:var(--c);background:var(--c-soft)}
+ol.order{margin:0;padding-left:1.4em}ol.order li{margin:6px 0}
+.sel4{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;width:100%}
+@media(max-width:720px){.sel4{grid-template-columns:1fr}}
+.sel4 .opt{text-align:left;font-weight:500}
+/* resultados */
+.big{font-family:Fraunces,serif;font-size:3.4rem;font-weight:700;line-height:1;background:var(--rainbow);-webkit-background-clip:text;background-clip:text;color:transparent}
+table.res{width:100%;border-collapse:collapse}table.res td,table.res th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}table.res td.n,table.res th.n{text-align:right}
+.rev{margin:6px 0;padding:8px 12px;border-radius:10px;font-size:.95rem}
+.rev.ok{background:var(--ok-soft)}.rev.ko{background:var(--ko-soft)}
+.dlg{position:fixed;inset:0;background:rgba(35,32,28,.4);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.dlg.open{display:flex}
+.dlg .card{max-width:440px;width:100%}
+.hidden{display:none!important}
+@media print{.noprint{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap" style="padding-bottom:18px">
+  <div class="eyebrow">Aparatología estética · Tema 3 · Bloque 3</div>
+  <div class="dots" aria-hidden="true"><i style="background:#14b8a6"></i><i style="background:#3b82f6"></i><i style="background:#8b5cf6"></i><i style="background:#ec4899"></i><i style="background:#f97316"></i></div>
+  <h1>Medir, prevenir y cuidar</h1>
+  <p class="muted" style="margin:0">Prueba evaluable · apartados 8-12: corneometría, precauciones, contraindicaciones, accidentes e higiene</p>
+</div></header>
+
+<main class="wrap">
+
+<!-- INICIO -->
+<section id="s-start">
+  <div class="card">
+    <h2>Antes de empezar</h2>
+    <div class="grid g2" style="margin-top:8px">
+      <div><label for="f-ini">Iniciales</label><input type="text" id="f-ini" maxlength="6" autocomplete="off" placeholder="Por ejemplo: LMP" style="text-transform:uppercase"></div>
+      <div><label>Grupo</label><div style="padding:.55em .2em;font-weight:700">1º EIB</div></div>
+    </div>
+    <div class="key">
+      <b>Cómo funciona</b>
+      <ul style="margin:.4em 0 0;padding-left:1.2em">
+        <li>Hay <b>5 retos</b>, uno por apartado. Cada uno vale <b>2 puntos</b>.</li>
+        <li>Cada reto se hace <b>una sola vez</b>: al confirmarlo ya no se puede cambiar.</li>
+        <li>No verás las soluciones hasta terminar los cinco.</li>
+        <li>Al final podrás <b>descargar un PDF</b> con tu nota y todas tus respuestas corregidas para entregarlo.</li>
+      </ul>
+    </div>
+    <p class="err" id="start-err"></p>
+    <button class="btn" id="b-start">Empezar la prueba →</button>
+  </div>
+</section>
+
+<!-- MENÚ -->
+<section id="s-menu" class="hidden">
+  <div class="row between" style="margin-bottom:10px">
+    <div><h2 style="margin:0">Elige un reto</h2><span class="muted" id="who"></span></div>
+    <span id="prog-txt" style="font-weight:700"></span>
+  </div>
+  <div class="bar" style="margin-bottom:16px"><i id="prog"></i></div>
+  <div class="grid g3" id="acts"></div>
+  <div class="row" style="margin-top:18px"><button class="btn hidden" id="b-results">Ver mi nota →</button></div>
+</section>
+
+<!-- RETO -->
+<section id="s-act" class="hidden">
+  <div class="row between" style="margin-bottom:6px">
+    <div><div class="eyebrow" id="act-eyebrow"></div><h2 id="act-title" style="margin:0"></h2></div>
+    <button class="btn ghost noprint" id="b-back">← Volver a los retos</button>
+  </div>
+  <p id="act-intro" class="muted"></p>
+  <div id="act-body"></div>
+  <p class="err" id="act-err"></p>
+  <div class="row"><button class="btn" id="b-confirm">Confirmar respuestas</button><span class="muted" style="font-size:.9rem">Una vez confirmadas no se pueden cambiar.</span></div>
+</section>
+
+<!-- RESULTADOS -->
+<section id="s-res" class="hidden">
+  <div class="card">
+    <div class="row between">
+      <div><div class="eyebrow">Resultado final</div><h2 id="res-name" style="margin:0"></h2><span class="muted" id="res-meta"></span></div>
+      <div style="text-align:right"><div class="big" id="res-grade"></div><div class="muted">sobre 10</div></div>
+    </div>
+    <table class="res" style="margin-top:14px"><thead><tr><th>Reto</th><th class="n">Puntos</th><th class="n">Máximo</th></tr></thead><tbody id="res-table"></tbody></table>
+    <div class="row" style="margin-top:16px">
+      <button class="btn" id="b-pdf">⬇ Descargar PDF con mi nota</button>
+      <span id="pdf-msg" class="muted"></span>
+    </div>
+  </div>
+  <h2 style="margin-top:28px">Corrección</h2>
+  <p class="muted">Ahora sí puedes ver qué has acertado y cuál era la respuesta correcta.</p>
+  <div id="review"></div>
+  <p style="margin-top:30px"><button class="btn ghost" id="b-reset" style="font-size:.85rem;padding:6px 14px">Reiniciar la aplicación (docente)</button></p>
+</section>
+</main>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
+  <div class="card">
+    <h3 id="dlg-t">Reiniciar la aplicación</h3>
+    <p>Se borrarán las respuestas y la nota de este equipo. Introduce el código de la docente.</p>
+    <input type="text" id="dlg-code" aria-label="Código de la docente">
+    <p class="err" id="dlg-err"></p>
+    <div class="row"><button class="btn" id="dlg-ok">Reiniciar</button><button class="btn ghost" id="dlg-cancel">Cancelar</button></div>
+  </div>
+</div>
+
+<script>
+/* ================== Contenido (PDF del Tema 3, apartados 8-12) ================== */
+const ACTS=[
+ {id:'cor',c:'#0ea5a4',cs:'#e6f8f7',ic:'💧',ap:'8 · Corneometría',title:'Ordena la medición',kind:'order',max:2,
+  intro:'Toca los pasos en el orden correcto para medir la hidratación con el corneómetro. Cada paso en su sitio vale 0,4 puntos.',
+  steps:['Enchufa y conecta el equipo. Desinfecta la sonda.','Apoya la sonda perpendicular sobre la piel limpia.','Espera unos 5 segundos a que se estabilice la lectura.','Haz al menos tres mediciones en cada zona, preferiblemente a la misma hora.','Desconecta el aparato.']},
+ {id:'pre',c:'#3b82f6',cs:'#e9f1ff',ic:'🛡️',ap:'9 · Precauciones',title:'¿Bien hecho o mal hecho?',kind:'choice',max:2,
+  intro:'Decide si cada actuación es correcta. Cada respuesta acertada vale 0,25 puntos.',
+  opts:[['bien','👍 Bien hecho'],['mal','👎 Mal hecho']],
+  items:[['Compruebo que los mandos están a cero antes de conectar el equipo.','bien','Mandos a cero antes de conectar.'],
+   ['Humedezco la placa pasiva con agua del grifo.','mal','Mejor suero fisiológico: el exceso de iones del agua del grifo puede dar picor.'],
+   ['Antes de una ionización, miro en el envase la polaridad del cosmético.','bien','Es una precaución obligatoria.'],
+   ['En una desincrustación cambio la polaridad a mitad de la sesión.','mal','En las técnicas polares normalmente no se cambia la polaridad.'],
+   ['En la galvanización esencial programo cambios de polaridad.','bien','En la esencial sí se cambia la polaridad.'],
+   ['La clienta nota quemazón y le pido que aguante un poco más.','mal','Ante quemazón o irritación se interrumpe: puede ser una alergia.'],
+   ['Retiro los electrodos con la corriente todavía encendida.','mal','Primero se baja la intensidad hasta cero.'],
+   ['Explico a la clienta lo que va a notar y le pregunto durante la sesión.','bien','Hay que explicar y preguntar.']]},
+ {id:'con',c:'#e11d74',cs:'#fde8f1',ic:'🚫',ap:'10 · Contraindicaciones',title:'¿Se puede aplicar?',kind:'choice',max:2,
+  intro:'Decide si se puede aplicar la técnica en cada caso. Cada respuesta acertada vale 0,25 puntos.',
+  opts:[['si','✔ Sí, se puede'],['no','✘ No']],
+  items:[['Galvanización facial a una clienta con marcapasos.','no','El marcapasos es una contraindicación.'],
+   ['Ionización hidratante a una clienta con la piel deshidratada y sin otras alteraciones.','si','No hay ninguna contraindicación.'],
+   ['Desincrustación a una clienta con la piel seca y sensible.','no','Las pieles secas y sensibles son contraindicación en desincrustación.'],
+   ['Galvanización corporal de piernas a una clienta con varices.','no','Las varices son una alteración circulatoria contraindicada.'],
+   ['Ionización facial a un cliente alérgico al principio activo del cosmético.','no','Es la contraindicación más frecuente en iontoforesis.'],
+   ['Desincrustación facial a un cliente con la piel grasa y gruesa, sin heridas.','si','Es una piel indicada.'],
+   ['Galvanización en el abdomen a una clienta con DIU.','no','El DIU contraindica la zona abdominal.'],
+   ['Galvanización de brazos a una clienta con DIU.','si','El DIU solo contraindica la zona abdominal.']]},
+ {id:'acc',c:'#f97316',cs:'#fff0e5',ic:'⚠️',ap:'11 · Accidentes',title:'¿Puede provocar un accidente?',kind:'choice',max:2,
+  intro:'Decide si cada situación puede provocar un accidente. Cada respuesta acertada vale 0,25 puntos.',
+  opts:[['si','⚠ Sí, es un riesgo'],['no','✔ No, es correcto']],
+  items:[['La hembrilla se ha soltado de la placa y el metal toca la piel.','si','Hay que vigilar al cliente y revisar las conexiones.'],
+   ['La placa tiene arrugas y depósitos de sales.','si','Concentran la corriente en un punto.'],
+   ['La esponja del electrodo pasivo se ha secado.','si','El contacto deja de ser uniforme.'],
+   ['Subo la intensidad de 0 a 8 mA de una vez.','si','Produce sacudidas o contracciones dolorosas.'],
+   ['El producto está amontonado en un lado de la placa.','si','La corriente se concentra donde hay más o menos producto.'],
+   ['Reviso las placas y las fundas antes de la sesión.','no','Es una medida de prevención.'],
+   ['Vigilo a la clienta durante toda la sesión.','no','Es una medida de prevención.'],
+   ['Al terminar, bajo la intensidad lentamente hasta cero.','no','Es la forma correcta de terminar.']]},
+ {id:'hig',c:'#8b5cf6',cs:'#f1edff',ic:'🧼',ap:'12 · Higiene',title:'¿Qué hago con cada material?',kind:'select',max:2,
+  intro:'Elige el tratamiento de cada material. Cada respuesta acertada vale 0,5 puntos.',
+  opts:[['est','Esterilizar antes y después de usarlo'],['dia','Limpiar y desinfectar a diario, sin sumergir en agua'],['lav','Lavar y desinfectar, eliminando los restos de iones'],['des','Usar desechables']],
+  items:[['Electrodos metálicos (rodillo, bola, barra…)','est'],['El equipo (carcasa y mandos)','dia'],['Máscara facial, bandas conductoras y fundas','lav'],['Esponjas y vendas humedecidas con soluciones cosméticas','des']]}
+];
+const RESET_CODE='galvanica';
+const KEY='aal-t3-bloque3-v1';
+
+/* ================== Estado ================== */
+const GRUPO='1º EIB';
+let S=load()||{student:null,acts:{},finished:null};
+if(S.student&&!S.student.iniciales)S={student:null,acts:{},finished:null};
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function show(id){['s-start','s-menu','s-act','s-res'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
+
+/* ================== Inicio ================== */
+$('b-start').onclick=()=>{
+  const i=$('f-ini').value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-ZÑ]/g,'');
+  if(i.length<2){$('start-err').textContent='Escribe tus iniciales (al menos 2 letras, sin puntos).';return}
+  S.student={iniciales:i,grupo:GRUPO,inicio:new Date().toISOString()};save();menu();
+};
+
+/* ================== Menú ================== */
+function setC(c,cs){const r=document.documentElement.style;if(c){r.setProperty('--c',c);r.setProperty('--c-soft',cs)}else{r.removeProperty('--c');r.removeProperty('--c-soft')}}
+function menu(){
+  setC();show('s-menu');
+  $('who').textContent=`${S.student.iniciales} · ${S.student.grupo}`;
+  const done=ACTS.filter(a=>S.acts[a.id]).length;
+  $('prog-txt').textContent=`${done} de ${ACTS.length} retos hechos`;$('prog').style.width=(done/ACTS.length*100)+'%';
+  $('acts').innerHTML='';
+  ACTS.forEach(a=>{const b=document.createElement('button');const d=!!S.acts[a.id];
+    b.className='act'+(d?' done':'');b.disabled=d;b.style.setProperty('--c',a.c);b.style.setProperty('--c-soft',a.cs);
+    b.innerHTML=`<span class="ic" aria-hidden="true">${a.ic}</span><span class="eyebrow">${esc(a.ap)}</span><b>${esc(a.title)}</b><span class="st">${d?'✔ Hecho':'2 puntos · sin empezar'}</span>`;
+    b.onclick=()=>openAct(a);$('acts').appendChild(b)});
+  $('b-results').classList.toggle('hidden',done<ACTS.length);
+  if(done===ACTS.length&&!S.finished){S.finished=new Date().toISOString();save()}
+}
+$('b-results').onclick=results;
+$('b-back').onclick=menu;
+
+/* ================== Retos ================== */
+let cur=null,ans=null;
+function openAct(a){
+  cur=a;setC(a.c,a.cs);show('s-act');$('act-eyebrow').textContent=a.ap;$('act-title').textContent=a.title;$('act-intro').textContent=a.intro;$('act-err').textContent='';
+  const body=$('act-body');body.innerHTML='';
+  if(a.kind==='order'){
+    ans=[];const pool=shuffle(a.steps.map((t,i)=>i));
+    body.innerHTML=`<div class="grid g2"><div class="card"><h3>Pasos</h3><div id="pool"></div></div><div class="card"><h3>Tu orden</h3><ol class="order" id="ord"></ol><button class="btn ghost" id="b-undo" style="margin-top:8px;font-size:.9rem;padding:6px 14px">↶ Quitar el último</button></div></div>`;
+    const draw=()=>{$('pool').innerHTML='';pool.filter(i=>!ans.includes(i)).forEach(i=>{const b=document.createElement('button');b.className='step';b.textContent=a.steps[i];b.onclick=()=>{ans.push(i);draw()};$('pool').appendChild(b)});
+      $('ord').innerHTML=ans.map(i=>`<li>${esc(a.steps[i])}</li>`).join('')||'<li class="muted" style="list-style:none;margin-left:-1.4em">Toca los pasos de la izquierda.</li>'};
+    draw();$('b-undo').onclick=()=>{ans.pop();draw()};
+  }else if(a.kind==='choice'){
+    ans={};const order=shuffle(a.items.map((_,i)=>i));
+    order.forEach(i=>{const it=a.items[i];const d=document.createElement('div');d.className='item';d.style.margin='8px 0';
+      d.innerHTML=`<span class="q">${esc(it[0])}</span>`+a.opts.map(o=>`<button class="opt" data-v="${o[0]}" aria-pressed="false">${o[1]}</button>`).join('');
+      d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[i]=b.dataset.v;d.querySelectorAll('.opt').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)})});
+      body.appendChild(d)});
+  }else{
+    ans={};const order=shuffle(a.items.map((_,i)=>i));
+    order.forEach(i=>{const it=a.items[i];const d=document.createElement('div');d.className='item';d.style.margin='10px 0';
+      d.innerHTML=`<span class="q"><b>${esc(it[0])}</b></span><div class="sel4">`+shuffle(a.opts).map(o=>`<button class="opt" data-v="${o[0]}" aria-pressed="false">${esc(o[1])}</button>`).join('')+'</div>';
+      d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[i]=b.dataset.v;d.querySelectorAll('.opt').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)})});
+      body.appendChild(d)});
+  }
+}
+$('b-confirm').onclick=()=>{
+  const a=cur;let score=0,detail=[];
+  if(a.kind==='order'){
+    if(ans.length<a.steps.length){$('act-err').textContent='Coloca todos los pasos antes de confirmar.';return}
+    ans.forEach((i,pos)=>{const ok=i===pos;if(ok)score+=a.max/a.steps.length;detail.push({q:`Posición ${pos+1}: ${a.steps[i]}`,ok,yours:a.steps[i],right:a.steps[pos]})});
+  }else{
+    const n=a.items.length;
+    if(Object.keys(ans).length<n){$('act-err').textContent=`Responde las ${n} preguntas antes de confirmar.`;return}
+    a.items.forEach((it,i)=>{const ok=ans[i]===it[1];if(ok)score+=a.max/n;
+      const lab=v=>(a.opts.find(o=>o[0]===v)||['',''])[1];detail.push({q:it[0],ok,yours:lab(ans[i]),right:lab(it[1]),why:it[2]||''})});
+  }
+  score=Math.round(score*100)/100;
+  S.acts[a.id]={score,detail,at:new Date().toISOString()};save();menu();
+};
+
+/* ================== Resultados ================== */
+function total(){return Math.round(ACTS.reduce((t,a)=>t+(S.acts[a.id]?S.acts[a.id].score:0),0)*100)/100}
+function results(){
+  setC();show('s-res');const st=S.student;
+  $('res-name').textContent=`Alumno/a: ${st.iniciales}`;
+  $('res-meta').textContent=`${st.grupo} · ${new Date(S.finished||Date.now()).toLocaleString('es-ES',{dateStyle:'long',timeStyle:'short'})}`;
+  $('res-grade').textContent=fmt(total());
+  $('res-table').innerHTML=ACTS.map(a=>`<tr><td>${esc(a.ap)} · ${esc(a.title)}</td><td class="n"><b>${fmt(S.acts[a.id].score)}</b></td><td class="n">${fmt(a.max)}</td></tr>`).join('')+`<tr><td><b>Nota final</b></td><td class="n"><b>${fmt(total())}</b></td><td class="n">10,00</td></tr>`;
+  $('review').innerHTML=ACTS.map(a=>{const r=S.acts[a.id];
+    return `<div class="card" style="margin:12px 0;border-top:6px solid ${a.c}"><div class="row between"><h3 style="margin:0">${a.ic} ${esc(a.ap)} · ${esc(a.title)}</h3><b>${fmt(r.score)} / ${fmt(a.max)}</b></div>`+
+      r.detail.map(d=>`<div class="rev ${d.ok?'ok':'ko'}">${d.ok?'✔':'✘'} ${esc(d.q)}${a.kind==='order'?(d.ok?'':`<br><small>En esta posición iba: <b>${esc(d.right)}</b></small>`):`<br><small>Tu respuesta: <b>${esc(d.yours)}</b>${d.ok?'':` · Correcta: <b>${esc(d.right)}</b>`}${d.why?' · '+esc(d.why):''}</small>`}</div>`).join('')+'</div>'}).join('');
+}
+
+/* ================== PDF (generado en la propia página, sin conexión) ================== */
+const WIN={'€':128,'‚':130,'„':132,'…':133,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151};
+function pdfStr(t){let o='';for(const ch of String(t)){let c=WIN[ch]!==undefined?WIN[ch]:ch.charCodeAt(0);if(c>255)c=63;
+  if(ch==='('||ch===')'||ch==='\\')o+='\\'+ch;else if(c<32||c>126)o+='\\'+c.toString(8).padStart(3,'0');else o+=ch}return o}
+function buildPDF(){
+  const st=S.student,W=595,H=842,pages=[];let ops=[];pages.push(ops);
+  const INK=[0.137,0.125,0.11],GREY=[0.42,0.39,0.35],GOLD=[0.72,0.53,0.04],GREEN=[0.13,0.5,0.27],RED=[0.75,0.18,0.15];
+  const txt=(x,y,size,t,bold,rgb)=>{ops.push(`${(rgb||INK).join(' ')} rg BT /${bold?'F2':'F1'} ${size} Tf ${x} ${y} Td (${pdfStr(t)}) Tj ET`)};
+  const rect=(x,y,w,h,rgb)=>ops.push(`${rgb.join(' ')} rg ${x} ${y} ${w} ${h} re f`);
+  const line=(x1,y1,x2,y2,rgb,w)=>ops.push(`${rgb.join(' ')} RG ${w||1} w ${x1} ${y1} m ${x2} ${y2} l S`);
+  const right=(xr,y,size,t,bold,rgb)=>{const wch=size*0.5;txt(xr-String(t).length*wch,y,size,t,bold,rgb)};
+  // ajuste de línea aproximado (Helvetica ≈ 0,5 × tamaño por carácter)
+  const clean=t=>String(t).replace(/[^\u0000-\u00ff€‚„…‘’“”•–—]/gu,'').replace(/\s+/g,' ').trim();
+  const wrap=(t,size,width,bold)=>{const max=Math.floor(width/(size*(bold?0.56:0.5)));const out=[];let cur='';
+    clean(t).split(/\s+/).forEach(w=>{if(!cur)cur=w;else if((cur+' '+w).length<=max)cur+=' '+w;else{out.push(cur);cur=w}});if(cur)out.push(cur);return out};
+  /* ---------- Página 1: nota ---------- */
+  rect(0,H-110,W,110,[0.98,0.97,0.95]);rect(0,H-114,W,4,GOLD);
+  txt(50,H-48,10,'APARATOLOGÍA ESTÉTICA · TEMA 3 · BLOQUE 3',true,GOLD);
+  txt(50,H-76,22,'Medir, prevenir y cuidar',true);
+  txt(50,H-96,11,'Prueba evaluable · Apartados 8-12 · Ciclo de Grado Superior en Estética Integral y Bienestar',false,GREY);
+  let y=H-160;
+  const field=(lab,val)=>{txt(50,y,10,lab,true,GREY);txt(150,y,12,val,false);y-=22};
+  field('Alumno/a (iniciales)',st.iniciales);field('Grupo',st.grupo);
+  field('Fecha',new Date(S.finished||Date.now()).toLocaleString('es-ES',{dateStyle:'long',timeStyle:'short'}));
+  y-=14;rect(50,y-4,W-100,24,INK);
+  txt(60,y+4,11,'Reto',true,[1,1,1]);right(440,y+4,11,'Puntos',true,[1,1,1]);right(535,y+4,11,'Máximo',true,[1,1,1]);y-=28;
+  ACTS.forEach(a=>{txt(60,y,11,`${a.ap} · ${a.title}`);right(440,y,11,fmt(S.acts[a.id].score),true);right(535,y,11,fmt(a.max));line(50,y-8,W-50,y-8,[0.9,0.88,0.84]);y-=26});
+  y-=10;rect(50,y-30,W-100,52,[1,0.97,0.9]);rect(50,y-30,5,52,GOLD);
+  txt(68,y-8,14,'NOTA FINAL',true);right(535,y-12,26,`${fmt(total())} / 10`,true);
+  y-=80;
+  txt(50,y,9,'Cada reto se hizo una sola vez y sin ver las soluciones hasta terminar los cinco.',false,GREY);y-=14;
+  txt(50,y,9,'El desglose de todas las respuestas está en las páginas siguientes.',false,GREY);y-=14;
+  txt(50,y,9,'Documento generado por la aplicación interactiva del Tema 3 (La corriente galvánica).',false,GREY);
+  line(50,90,250,90,[0.6,0.57,0.52]);txt(50,76,9,'Firma del alumno/a',false,GREY);
+  line(345,90,545,90,[0.6,0.57,0.52]);txt(345,76,9,'Firma de la docente',false,GREY);
+  /* ---------- Páginas siguientes: desglose ---------- */
+  const TOP=H-60,BOTTOM=70,X=50,TW=W-100;
+  const newPage=()=>{ops=[];pages.push(ops);y=TOP;
+    txt(X,H-40,9,`Desglose de respuestas · ${st.iniciales} · ${st.grupo}`,true,GOLD);line(X,H-48,W-X,H-48,[0.9,0.88,0.84])};
+  const need=h=>{if(y-h<BOTTOM)newPage()};
+  newPage();
+  txt(X,y,16,'Desglose de todas las respuestas',true);y-=26;
+  ACTS.forEach(a=>{const r=S.acts[a.id];
+    need(60);rect(X,y-6,TW,22,[0.98,0.97,0.95]);rect(X,y-6,4,22,GOLD);
+    txt(X+12,y,11,`${a.ap} · ${a.title}`,true);right(W-X-8,y,11,`${fmt(r.score)} / ${fmt(a.max)}`,true);y-=28;
+    r.detail.forEach((d,k)=>{
+      const qL=wrap(`${k+1}. ${a.kind==='order'?'':''}${d.q}`,10,TW-70,true);
+      let ansT=a.kind==='order'?(d.ok?'Paso en su sitio.':`En esta posición iba: ${d.right}`)
+        :`Tu respuesta: ${d.yours||'(sin respuesta)'}${d.ok?'':' · Correcta: '+d.right}`;
+      const aL=wrap(ansT,9,TW-70),wL=d.why?wrap(d.why,8.5,TW-70):[];
+      const h=qL.length*13+aL.length*12+wL.length*11+10;need(h);
+      const col=d.ok?GREEN:RED,y0=y;
+      rect(X,y0-h+12,3,h-4,col);
+      txt(X+10,y,8,d.ok?'BIEN':'MAL',true,col);
+      qL.forEach(l=>{txt(X+50,y,10,l,true);y-=13});
+      aL.forEach(l=>{txt(X+50,y,9,l,false,d.ok?INK:RED);y-=12});
+      wL.forEach(l=>{txt(X+50,y,8.5,l,false,GREY);y-=11});
+      y-=10});
+    y-=8});
+  /* ---------- pies de página ---------- */
+  pages.forEach((p,i)=>{ops=p;right(W-X,40,8,`Página ${i+1} de ${pages.length}`,false,GREY);txt(X,40,8,'Aparatología estética · Tema 3 · Bloque 3',false,GREY)});
+  /* ---------- montaje del PDF ---------- */
+  const n=pages.length,objs=[];
+  objs.push('<< /Type /Catalog /Pages 2 0 R >>');
+  objs.push(`<< /Type /Pages /Kids [${pages.map((_,i)=>`${5+i*2} 0 R`).join(' ')}] /Count ${n} >>`);
+  objs.push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  objs.push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  pages.forEach((p,i)=>{const c=p.join('\n');
+    objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${6+i*2} 0 R >>`);
+    objs.push(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`)});
+  let pdf='%PDF-1.4\n';const off=[];
+  objs.forEach((o,i)=>{off.push(pdf.length);pdf+=`${i+1} 0 obj\n${o}\nendobj\n`});
+  const xref=pdf.length;
+  pdf+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+off.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('');
+  pdf+=`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  const bytes=new Uint8Array(pdf.length);for(let i=0;i<pdf.length;i++)bytes[i]=pdf.charCodeAt(i)&255;return bytes;
+}
+function fileName(){const c=t=>String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'');
+  return `Nota_Tema3_Bloque3_${c(S.student.iniciales)}.pdf`}
+let DL=null;
+(async()=>{try{if(window.claude&&typeof window.claude.use==='function')DL=await window.claude.use('downloads')}catch(e){DL=null}})();
+$('b-pdf').onclick=async()=>{
+  const msg=$('pdf-msg');msg.textContent='';const data=buildPDF(),name=fileName();
+  if(window.claude&&typeof window.claude.use==='function'){
+    if(!DL){try{DL=await window.claude.use('downloads')}catch(e){DL=null}}
+    if(!DL){msg.textContent='Aquí no se puede descargar. Abre la aplicación en un navegador de ordenador.';return}
+    try{await DL.save({filename:name,data});msg.textContent='✔ PDF guardado.'}
+    catch(e){const c=e&&e.code;msg.textContent=c==='declined'?'Has cancelado la descarga.':c==='rate_limited'?'Espera un momento y vuelve a intentarlo.':c==='host_unavailable'?'Esta app no puede guardar archivos: ábrela en un navegador o un ordenador.':'No se ha podido descargar aquí.'}
+    return}
+  const url=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);msg.textContent='✔ PDF descargado.';
+};
+
+/* ================== Reinicio (docente) ================== */
+$('b-reset').onclick=()=>{$('dlg').classList.add('open');$('dlg-code').value='';$('dlg-err').textContent='';$('dlg-code').focus()};
+$('dlg-cancel').onclick=()=>$('dlg').classList.remove('open');
+$('dlg-ok').onclick=()=>{if($('dlg-code').value.trim().toLowerCase()!==RESET_CODE){$('dlg-err').textContent='Código incorrecto.';return}
+  try{localStorage.removeItem(KEY)}catch(e){}S={student:null,acts:{},finished:null};$('dlg').classList.remove('open');$('f-ini').value='';show('s-start')};
+
+/* ================== Arranque ================== */
+if(S.student){ACTS.every(a=>S.acts[a.id])?results():menu()}else show('s-start');
+</script>
+</body>
+</html>
